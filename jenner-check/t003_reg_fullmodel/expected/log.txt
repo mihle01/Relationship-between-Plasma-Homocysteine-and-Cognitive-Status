@@ -1,0 +1,335 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the original Project library: small made-up sample with the same column names */
+5          libname Project ".";
+NOTE: Library PROJECT assigned path=..
+6
+7          data Project.demog_bs805_f22;
+8          	input demogid age male educg pkyrs;
+9          	datalines;
+70         ;
+71         run;
+NOTE: DATA PROJECT.DEMOG_BS805_F22
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set PROJECT.DEMOG_BS805_F22 has 60 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72         data Project.labs_bs805_f22;
+73         	input labsid hcy folate vitb12 vitb6;
+74         	datalines;
+135        ;
+136        run;
+NOTE: DATA PROJECT.LABS_BS805_F22
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set PROJECT.LABS_BS805_F22 has 60 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+137        data Project.neuro_bs805_f22;
+138        	input neuroid mmse adin7yrs;
+139        	datalines;
+200        ;
+201        run;
+NOTE: DATA PROJECT.NEURO_BS805_F22
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set PROJECT.NEURO_BS805_F22 has 60 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+202
+203        libname Project ".";
+NOTE: Library PROJECT assigned path=..
+204
+205        proc sort data=Project.demog_bs805_f22;
+206        	by demogid;
+207        run;
+NOTE: PROC SORT data=PROJECT.DEMOG_BS805_F22
+
+NOTE: There were 60 observations read from the data set PROJECT.DEMOG_BS805_F22.
+NOTE: The data set PROJECT.DEMOG_BS805_F22 has 60 observations and 5 variables.
+NOTE: PROC SORT statement used.
+208        proc sort data=Project.labs_bs805_f22;
+209        	by labsid;
+210        run;
+NOTE: PROC SORT data=PROJECT.LABS_BS805_F22
+
+NOTE: There were 60 observations read from the data set PROJECT.LABS_BS805_F22.
+NOTE: The data set PROJECT.LABS_BS805_F22 has 60 observations and 5 variables.
+NOTE: PROC SORT statement used.
+211        proc sort data=Project.neuro_bs805_f22;
+212        	by neuroid;
+213        run;
+NOTE: PROC SORT data=PROJECT.NEURO_BS805_F22
+
+NOTE: There were 60 observations read from the data set PROJECT.NEURO_BS805_F22.
+NOTE: The data set PROJECT.NEURO_BS805_F22 has 60 observations and 3 variables.
+NOTE: PROC SORT statement used.
+214
+215        data project_temp;
+216        	merge Project.demog_bs805_f22 Project.labs_bs805_f22 Project.neuro_bs805_f22;
+217        run;
+NOTE: DATA WORK.PROJECT_TEMP
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 60 observations read from the data set PROJECT.DEMOG_BS805_F22.
+NOTE: There were 60 observations read from the data set PROJECT.LABS_BS805_F22.
+NOTE: There were 60 observations read from the data set PROJECT.NEURO_BS805_F22.
+NOTE: The data set WORK.PROJECT_TEMP has 60 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+218
+219        proc format;
+220        	value malef 	0="Female"
+221        					1="Male";
+222        	value educgf 	1="Education <8 years"
+223        					2="Education >=8 years, no HS degree"
+224        					3="HS degree, but no college"
+225        					4="At least some college";
+226        	value adin7yrsf	0="No AD in 7 years"
+227        					1="AD in 7 years";
+228        	value hcyge14f	0="HCY<14"
+229        					1="HCY>=14";
+230        	value agegrpf	0="65-74 years old"
+231        					1="75-79 years old"
+232        					2="80-84 years old"
+233        					3="85-89 years old";
+234        	value hsdegf	0="Less than HS degree"
+235        					1="HS degree or higher";
+236        	value excludef	0="non-missing ADin7yrs value"
+237        					1="missing ADin7yrs value";
+238        	value mmseff	0="No cognitive deficits"
+239        					1="Cognitive deficits";
+240        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT malef defined (2 ranges).
+NOTE: FORMAT educgf defined (4 ranges).
+NOTE: FORMAT adin7yrsf defined (2 ranges).
+NOTE: FORMAT hcyge14f defined (2 ranges).
+NOTE: FORMAT agegrpf defined (4 ranges).
+NOTE: FORMAT hsdegf defined (2 ranges).
+NOTE: FORMAT excludef defined (2 ranges).
+NOTE: FORMAT mmseff defined (2 ranges).
+241
+242        data Project.fulldataset;
+243        	set project_temp;
+244
+245        	lhcy=log(hcy);
+246
+247        	if 0 < hcy < 14 then hcyge14=0;
+248        	else if hcy >= 14 then hcyge14=1;
+249
+250        	if 65 <= age <=74 then agegrp=0;
+251        	else if 75 <= age <=79 then agegrp=1;
+252        	else if 80 <= age <=84 then agegrp=2;
+253        	else if 85 <= age <=89 then agegrp=3;
+254
+255        	if educg = 1 or educg = 2 then hsdeg=0;
+256        	else if educg = 3 or educg = 4 then hsdeg=1;
+257
+258        	if adin7yrs = . then exclude = 1;
+259        	else exclude=0;
+260
+261        	if educg = 1 and mmse > 22 then mmsef=0;
+262        	else if educg =1 and 0 < mmse <= 22 then mmsef=1;
+263
+264        	if educg = 2 and mmse > 24 then mmsef=0;
+265        	else if educg =2 and 0 < mmse <= 24 then mmsef=1;
+266
+267        	if educg = 3 and mmse > 25 then mmsef=0;
+268        	else if educg =3 and 0 < mmse <= 25 then mmsef=1;
+269
+270        	if educg = 4 and mmse > 26 then mmsef=0;
+271        	else if educg =4 and 0 < mmse <= 26 then mmsef=1;
+272
+273        	label demogid="Subject ID in Demographics" age= "Age (years)" male="Sex" educg="Education level"
+274        	pkyrs="Pack years of cigarette smoking" labsid="Subject ID in Labs"
+275        	hcy="Plasma homocysteine level (μmol/L)" folate="Plasma folate (nmol/L)"
+276        	vitb12="Plasma vitamin B12 (pmol/L)" vitB6="Plasma B6 (nmol/L)" neuroid="Subject ID in Neuro"
+277        	mmse="Mini-Mental State Examination Score (0-30)" adin7yrs="AD in 7 years f/u"
+278        	lhcy="Natural log of HCY" agegrp="Age group" hsdeg="HS degree or higher vs. no HS degree"
+279        	exclude="Missing adin7yrs" mmsef="Presence of cognitive deficits based on education and mmse"
+280        	hcyge14="HCY >= 14 vs. HCY < 14";
+281
+282        	format male malef. educg educgf. adin7yrs adin7yrsf. hcyge14 hcyge14f. agegrp agegrpf.
+283        	hsdeg hsdegf. exclude excludef. mmsef mmseff.;
+284        run;
+NOTE: DATA PROJECT.FULLDATASET
+
+
+NOTE: There were 60 observations read from the data set WORK.PROJECT_TEMP.
+NOTE: The data set PROJECT.FULLDATASET has 60 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+285
+286        proc contents data=project.fulldataset; run;
+NOTE: PROC CONTENTS data=PROJECT.FULLDATASET
+
+287
+288        data temp;
+289        	set project.fulldataset;
+290        	where exclude=0;
+291        	drop exclude;
+292        run;
+NOTE: DATA WORK.TEMP
+
+
+NOTE: There were 52 observations read from the data set PROJECT.FULLDATASET.
+      WHERE exclude=0;
+NOTE: The data set WORK.TEMP has 52 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+293
+294        proc reg data=temp;
+295        	model mmse=lhcy;
+296        	title "Q10. Simple linear regression analysis predicting MMSE score with log hcy";
+297        run;
+298
+299        /*question 11*/
+300        data fullmodel;
+NOTE: PROC REG data=WORK.TEMP
+
+NOTE: PROC REG: processed 1 job(s) in batch
+301        	set temp;
+302
+303        	if educg=1 then less8=1; else less8=0;
+304        	if educg=2 then grt8noHS=1; else grt8noHS=0;
+305        	if educg=3 then HSnocol=1; else HSnocol=0;
+306
+307        	if agegrp=1 then age2=1; else age2=0;
+308        	if agegrp=2 then age3=1; else age3=0;
+309        	if agegrp=3 then age4=1; else age4=0;
+310
+311        	label less8="Dummy var <8 years of education" grt8noHS="Dummy var >=8 years, no HS degree"
+312        	HSnocol="Dummy var HS degree, but no college" age2="Dummy var 75-79" age3="Dummy var 80-84"
+313        	age4="Dummy var 85-89";
+314        run;
+NOTE: DATA WORK.FULLMODEL
+
+
+NOTE: There were 52 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.FULLMODEL has 52 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+315
+316        proc contents data=fullmodel; title "Q.11 Contents of fullmodel dataset"; run;
+NOTE: PROC CONTENTS data=WORK.FULLMODEL
+
+317        proc rank groups=5 data=fullmodel out=boxplots;
+318        	var lhcy pkyrs;
+319        	ranks rlhcy rpkyrs;
+320        run;
+NOTE: PROC RANK data=WORK.FULLMODEL out=WORK.BOXPLOTS groups=5
+
+
+NOTE: There were 52 observations read from the data set WORK.FULLMODEL.
+NOTE: The data set WORK.BOXPLOTS has 52 observations and 26 variables.
+NOTE: PROC RANK elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+321
+322        proc sgplot data=boxplots;
+323        	vbox mmse / category=rlhcy;
+324        	title "Q.11 Side-by-side boxplots of MMSE score by quintiles of log hcy";
+325        run;
+NOTE: PROC SGPLOT data=WORK.BOXPLOTS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+326        proc sgplot data=boxplots;
+327        	vbox mmse / category=rpkyrs;
+328        	title "Q.11 Side-by-side boxplots of MMSE score by quintiles of pack years of cigarette smoking";
+329        run;
+NOTE: PROC SGPLOT data=WORK.BOXPLOTS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+330
+331        proc reg data=fullmodel;
+332        	model mmse=lhcy male less8 grt8noHS HSnocol age2 age3 age4 pkyrs / stb clb;
+333        	test less8, grt8noHS, HSnocol = 0;
+334        	test age2, age3, age4 = 0;
+335        	title "Q11. Multiple linear regression model with all predictors";
+336        run;
+337
+338        proc sort data=fullmodel;
+NOTE: PROC REG data=WORK.FULLMODEL
+
+NOTE: PROC REG: processed 1 job(s) in batch
+339        	by educg; run;
+NOTE: PROC SORT data=WORK.FULLMODEL
+
+NOTE: There were 52 observations read from the data set WORK.FULLMODEL.
+NOTE: The data set WORK.FULLMODEL has 52 observations and 24 variables.
+NOTE: PROC SORT statement used.
+340        proc means data=fullmodel;
+341        	var mmse;
+342        	by educg;
+343        	title "Q11. Mean MMSE by education group";
+344        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+345        proc sort data=fullmodel;
+346        	by agegrp; run;
+NOTE: PROC SORT data=WORK.FULLMODEL
+
+NOTE: There were 52 observations read from the data set WORK.FULLMODEL.
+NOTE: The data set WORK.FULLMODEL has 52 observations and 24 variables.
+NOTE: PROC SORT statement used.
+347        proc means data=fullmodel;
+348        	var mmse;
+349        	by agegrp;
+350        	title "Q11. Mean MMSE by age group";
+351        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+352        proc sort data=fullmodel;
+353        	by male;run;
+NOTE: PROC SORT data=WORK.FULLMODEL
+
+NOTE: There were 52 observations read from the data set WORK.FULLMODEL.
+NOTE: The data set WORK.FULLMODEL has 52 observations and 24 variables.
+NOTE: PROC SORT statement used.
+354        proc means data=fullmodel;
+355        	var mmse;
+356        	by male;
+357        	title "Q11. Mean MMSE by sex";
+358        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+359
+360        proc reg data=fullmodel;
+361        	model mmse=less8 grt8noHS HSnocol age2 age3 age4 / stb clb vif r;
+362        	test less8, grt8noHS, HSnocol = 0;
+363        	test age2, age3, age4 = 0;
+364        	id demogid;
+365        	output out=influence predicted=mmse_pred residual=mmse_resid student=mmse_stu
+366        	press=mmse_press;
+367        	title "Q11. Final multiple linear regression model with only significant predictors";
+368        run;
+369
+NOTE: PROC REG data=WORK.FULLMODEL
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Output dataset WORK.INFLUENCE written.
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics1.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals1.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals2.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics2.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals3.svg
+NOTE: ODS plot written: ./ods_output/reg_residualchart.svg

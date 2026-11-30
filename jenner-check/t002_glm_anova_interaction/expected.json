@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-11-30T08:08:29.162217Z",
+  "_captured_run_id": "r_e4b7f2d9b9ff4921be068f83cd12c4dc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PROJECT.FULLDATASET has 60 observations and 19 variables.",
+    "NOTE: The data set PROJECT.DEMOG_BS805_F22 has 60 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,270 @@
+                                                   The Jenner System               08:08 Monday, November 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        PROJECT.FULLDATASET    Observations          60
+                          Member Type          DATA                   Variables             19
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 08:08:11    Deleted Observations  0
+                          Last Modified        11/30/2026 08:08:11    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                       Filename           ././fulldataset.parquet
+                                       Inode Number       908753
+                                       Access Permission  rw-r--r--
+                                       File Size (bytes)  14855
+
+
+                                      Alphabetic List of Variables and Attributes
+
+        #    Variable    Type    Len    Format        Label
+
+       13    adin7yrs    Num       8    ADIN7YRSF.    AD in 7 years f/u
+        2    age         Num       8                  Age (years)
+       16    agegrp      Num       8    AGEGRPF.      Age group
+        1    demogid     Num       8                  Subject ID in Demographics
+        4    educg       Num       8    EDUCGF.       Education level
+       18    exclude     Num       8    EXCLUDEF.     Missing adin7yrs
+        8    folate      Num       8                  Plasma folate (nmol/L)
+        7    hcy         Num       8                  Plasma homocysteine level (μmol/L)
+       15    hcyge14     Num       8    HCYGE14F.     HCY >= 14 vs. HCY < 14
+       17    hsdeg       Num       8    HSDEGF.       HS degree or higher vs. no HS degree
+        6    labsid      Num       8                  Subject ID in Labs
+       14    lhcy        Num       8                  Natural log of HCY
+        3    male        Num       8    MALEF.        Sex
+       12    mmse        Num       8                  Mini-Mental State Examination Score (0-30)
+       19    mmsef       Num       8    MMSEFF.       Presence of cognitive deficits based on education and mmse
+       11    neuroid     Num       8                  Subject ID in Neuro
+        5    pkyrs       Num       8                  Pack years of cigarette smoking
+       10    vitb6       Num       8                  Plasma B6 (nmol/L)
+        9    vitb12      Num       8                  Plasma vitamin B12 (pmol/L)
+
+
+                                    Q7. 1-factor ANOVA of mean log hcy by age group                                    2
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                   The GLM Procedure
+                                                Class Level Information                              
+
+                  Class       Levels  Values                                                         
+                  --------  --------  ---------------------------------------------------------------
+                  agegrp           4  65-74 years old 75-79 years old 80-84 years old 85-89 years old
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        52
+
+                                                   The GLM Procedure
+                                      Dependent Variable: lhcy Natural log of HCY                
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   3      0.27852024   0.09284008      0.61    0.6148
+                       Error                  48      7.36247817   0.15338496                    
+                       Corrected Total        51      7.64099841                                 
+
+                                 R-Square  Coeff Var  Root MSE  Natural log of HCY Mean
+                                 --------  ---------  --------  -----------------------
+                                 0.036451   15.04803  0.391644                 2.602626
+
+                            Source          DF   Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  ----------  -----------  --------  --------
+                            agegrp           3  0.27852024   0.09284008      0.61    0.6148
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            agegrp           3   0.27852024   0.09284008      0.61    0.6148
+
+                                              Means for Effect: Age group         
+
+                                     Level                Mean   Std Dev         N
+                                     ---------------  --------  --------  --------
+                                     65-74 years old   2.69417   0.41853        19
+                                     75-79 years old   2.47310   0.32293         4
+                                     80-84 years old   2.55627   0.35571        17
+                                     85-89 years old   2.56652   0.41255        12
+
+                                              Means for Effect: Age group         
+
+                                     Level                Mean   Std Dev         N
+                                     ---------------  --------  --------  --------
+                                     65-74 years old   2.69417   0.41853        19
+                                     75-79 years old   2.47310   0.32293         4
+                                     80-84 years old   2.55627   0.35571        17
+                                     85-89 years old   2.56652   0.41255        12
+
+                              Tukey's Studentized Range (HSD) Test for Natural log of HCY
+
+                                             
+                              -----------------------------------  --------
+                              Alpha                                    0.05
+                              Error Degrees of Freedom                   48
+                              Error Mean Square                    0.153385
+                              Critical Value of Studentized Range   3.76375
+
+                            Comparisons significant at the 0.05 level are indicated by ***.                          
+
+  Age group Comparison               Difference Between Means  Simultaneous 95% Confidence Limits                    
+  ---------------------------------  ------------------------  ----------------------------------  --------  --------
+  65-74 years old - 85-89 years old                    0.1277                             -0.2567    0.5120          
+  85-89 years old - 65-74 years old                   -0.1277                             -0.5120    0.2567          
+  65-74 years old - 80-84 years old                    0.1379                             -0.2101    0.4859          
+  80-84 years old - 65-74 years old                   -0.1379                             -0.4859    0.2101          
+  65-74 years old - 75-79 years old                    0.2211                             -0.3523    0.7945          
+  75-79 years old - 65-74 years old                   -0.2211                             -0.7945    0.3523          
+  85-89 years old - 80-84 years old                    0.0103                             -0.3827    0.4032          
+  80-84 years old - 85-89 years old                   -0.0103                             -0.4032    0.3827          
+  85-89 years old - 75-79 years old                    0.0934                             -0.5084    0.6952          
+  75-79 years old - 85-89 years old                   -0.0934                             -0.6952    0.5084          
+  80-84 years old - 75-79 years old                    0.0832                             -0.4961    0.6624          
+  75-79 years old - 80-84 years old                   -0.0832                             -0.6624    0.4961          
+
+                                                  Least Squares Means                   
+                                   Adjustment for Multiple Comparisons: Tukey-Kramer    
+
+                                                  Natural                               
+                                                   log of                               
+                                                      HCY   Standard              LSMEAN
+                               Age group           LSMEAN      Error  Pr > |t|    Number
+                               ---------------  ---------  ---------  --------  --------
+                               65-74 years old  2.6941733  0.0898493    <.0001         1
+                               75-79 years old  2.4730969  0.1958220    <.0001         2
+                               80-84 years old  2.5562711  0.0949876    <.0001         3
+                               85-89 years old  2.5665214  0.1130579    <.0001         4
+
+                                       Least Squares Means for effect Age group      
+                                       t for H0: LSMean(i)=LSMean(j) / Pr > |t|      
+                                                   
+                                        Dependent Variable: Natural log of HCY       
+
+                                  i/j               1         2          3          4
+                                  --------  ---------  --------  ---------  ---------
+                                  1                    1.026110   1.054702   0.883940
+                                                         0.7351     0.7183     0.8132
+                                  2         -1.026110            -0.382157  -0.413171
+                                               0.7351               0.9808     0.9760
+                                  3         -1.054702  0.382157             -0.069416
+                                               0.7183    0.9808                0.9999
+                                  4         -0.883940  0.413171   0.069416           
+                                               0.8132    0.9760     0.9999           
+
+
+                            Q9. Multiple linear regression predicting MMSE with interaction                            3
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                   The GLM Procedure
+                                                Class Level Information    
+
+                                            Class       Levels  Values     
+                                            --------  --------  -----------
+                                            male             2  Female Male
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        52
+
+                                                   The GLM Procedure
+                          Dependent Variable: mmse Mini-Mental State Examination Score (0-30)    
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   3      69.5737612   23.1912537      1.46    0.2362
+                       Error                  48     760.4839311   15.8434152                    
+                       Corrected Total        51     830.0576923                                 
+
+                     R-Square  Coeff Var  Root MSE  Mini-Mental State Examination Score (0-30) Mean
+                     --------  ---------  --------  -----------------------------------------------
+                     0.083818   17.03537  3.980379                                         23.36538
+
+                           Source           DF    Type I SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           lhcy              1   2.43341822   2.43341822      0.15    0.6969
+                           male              1   0.34318143   0.34318143      0.02    0.8836
+                           lhcy*male         1  66.79716157  66.79716157      4.22    0.0455
+
+                           Source           DF  Type III SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           lhcy              1  13.92440225  13.92440225      0.88    0.3532
+                           male              1  66.82324437  66.82324437      4.22    0.0455
+                           lhcy*male         1  66.79716157  66.79716157      4.22    0.0455
+
+                                                  Parameter Estimates                         
+
+                          Parameter               Estimate  Standard Error   t Value  Pr > |t|
+                          ----------------  --------------  --------------  --------  --------
+                          Intercept          27.69010977 B      4.73884328      5.84    <.0001
+                          lhcy               -1.70391633 B      1.85539372     -0.92    0.3630
+                          male Female       -16.60190223 B      8.08385426     -2.05    0.0455
+                          male Male           0.00000000 B               .         .         .
+                          lhcy*male Female    6.27099206 B      3.05408872      2.05    0.0455
+                          lhcy*male Male      0.00000000 B               .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+
+                           Q9. Multiple linear regression predicting MMSE without interaction                          4
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                   The GLM Procedure
+                                                Class Level Information    
+
+                                            Class       Levels  Values     
+                                            --------  --------  -----------
+                                            male             2  Female Male
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        52
+
+                                                   The GLM Procedure
+                          Dependent Variable: mmse Mini-Mental State Examination Score (0-30)    
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   2       2.7765996    1.3882998      0.08    0.9212
+                       Error                  49     827.2810927   16.8832876                    
+                       Corrected Total        51     830.0576923                                 
+
+                     R-Square  Coeff Var  Root MSE  Mini-Mental State Examination Score (0-30) Mean
+                     --------  ---------  --------  -----------------------------------------------
+                     0.003345   17.58553  4.108928                                         23.36538
+
+                            Source          DF   Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  ----------  -----------  --------  --------
+                            lhcy             1  2.43341822   2.43341822      0.14    0.7058
+                            male             1  0.34318143   0.34318143      0.02    0.8872
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            lhcy             1   2.71890734   2.71890734      0.16    0.6899
+                            male             1   0.34318143   0.34318143      0.02    0.8872
+
+                                                  Parameter Estimates                      
+
+                             Parameter         Estimate  Standard Error   t Value  Pr > |t|
+                             -----------  -------------  --------------  --------  --------
+                             Intercept    21.86283822 B      3.91762071      5.58    <.0001
+                             lhcy          0.61051935        1.52135562      0.40    0.6899
+                             male Female  -0.16641366 B      1.16722769     -0.14    0.8872
+                             male Male     0.00000000 B               .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                  Least Squares Means                      
+
+                                                                         H0:LSMean1=LSMean2
+                                       Mini-Mental                                         
+                                             State                                         
+                                       Examination                                         
+                                             Score                                         
+                                            (0-30)   Standard                              
+                             Sex            LSMEAN      Error  Pr > |t|   t Value  Pr > |t|
+                             --------  -----------  ---------  --------  --------  --------
+                             Female     23.2853780  0.7997420    <.0001     -0.14    0.8872
+                             Male       23.4517917  0.8318581    <.0001                    
+

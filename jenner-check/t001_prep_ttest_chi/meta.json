@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_prep_ttest_chi",
+  "source_file": "SAS Code.sas",
+  "source_blob_sha": "e4bea998d434f3ea6b9805b63ece45988e27ed80",
+  "source_commit": "dd257eb1ba1f02ce84e867c7bd593c5b5c726f03",
+  "notes": "Merge/format/derived-variable data prep plus the %ttest and %chi macros (PROC TTEST, PROC FREQ). Library path redirected to '.', three input datasets replaced with a 60-row made-up sample with the same columns."
+}

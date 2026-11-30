@@ -1,0 +1,411 @@
+                                                   The Jenner System               08:08 Monday, November 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        PROJECT.FULLDATASET    Observations          60
+                          Member Type          DATA                   Variables             19
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 08:08:08    Deleted Observations  0
+                          Last Modified        11/30/2026 08:08:08    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                       Filename           ././fulldataset.parquet
+                                       Inode Number       908753
+                                       Access Permission  rw-r--r--
+                                       File Size (bytes)  14855
+
+
+                                      Alphabetic List of Variables and Attributes
+
+        #    Variable    Type    Len    Format        Label
+
+       13    adin7yrs    Num       8    ADIN7YRSF.    AD in 7 years f/u
+        2    age         Num       8                  Age (years)
+       16    agegrp      Num       8    AGEGRPF.      Age group
+        1    demogid     Num       8                  Subject ID in Demographics
+        4    educg       Num       8    EDUCGF.       Education level
+       18    exclude     Num       8    EXCLUDEF.     Missing adin7yrs
+        8    folate      Num       8                  Plasma folate (nmol/L)
+        7    hcy         Num       8                  Plasma homocysteine level (μmol/L)
+       15    hcyge14     Num       8    HCYGE14F.     HCY >= 14 vs. HCY < 14
+       17    hsdeg       Num       8    HSDEGF.       HS degree or higher vs. no HS degree
+        6    labsid      Num       8                  Subject ID in Labs
+       14    lhcy        Num       8                  Natural log of HCY
+        3    male        Num       8    MALEF.        Sex
+       12    mmse        Num       8                  Mini-Mental State Examination Score (0-30)
+       19    mmsef       Num       8    MMSEFF.       Presence of cognitive deficits based on education and mmse
+       11    neuroid     Num       8                  Subject ID in Neuro
+        5    pkyrs       Num       8                  Pack years of cigarette smoking
+       10    vitb6       Num       8                  Plasma B6 (nmol/L)
+        9    vitb12      Num       8                  Plasma vitamin B12 (pmol/L)
+
+
+                            Q3. 2-Sample T-test of mean age by exclusion/non-exclusion group                           2
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                  The TTEST Procedure
+                                                 Variable:  Age (years)
+
+         Missing adin7yrs            Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+         --------------------------  -------------  --------  --------  --------  --------  --------  --------
+         non-missing ADin7yrs value                       52   77.8269    7.5504    1.0471   65.0000   89.0000
+         missing ADin7yrs value                            8   72.3750    8.1755    2.8905   65.0000   88.0000
+         Diff (1-2)                  Pooled                     5.4519    7.6286    2.8972                    
+         Diff (1-2)                  Satterthwaite              5.4519              3.0743                    
+
+                                                                 95% CL Mean                  95% CL Std Dev
+         Missing adin7yrs            Method             Mean     Lower     Upper   Std Dev     Lower     Upper
+         --------------------------  -------------  --------  --------  --------  --------  --------  --------
+         non-missing ADin7yrs value                  77.8269   75.7249   79.9290    7.5504    6.3276    9.3635
+         missing ADin7yrs value                      72.3750   65.5401   79.2099    8.1755    5.4054   16.6394
+         Diff (1-2)                  Pooled           5.4519   -0.3474   11.2512    7.6286    6.4578    9.3218
+         Diff (1-2)                  Satterthwaite    5.4519   -1.5101   12.4140                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            58      1.88    0.0649
+                                 Satterthwaite  Unequal      8.9365      1.77    0.1102
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F         7        51      1.17    0.6699
+
+
+                           Q3. 2-Sample T-test of mean pkyrs by exclusion/non-exclusion group                          3
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                  The TTEST Procedure
+                                       Variable:  Pack years of cigarette smoking
+
+         Missing adin7yrs            Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+         --------------------------  -------------  --------  --------  --------  --------  --------  --------
+         non-missing ADin7yrs value                       52   19.3692   17.8191    2.4711    0.4000   51.0000
+         missing ADin7yrs value                            8   22.2500   18.2437    6.4501    0.9000   49.8000
+         Diff (1-2)                  Pooled                    -2.8808   17.8709    6.7870                    
+         Diff (1-2)                  Satterthwaite             -2.8808              6.9072                    
+
+                                                                 95% CL Mean                  95% CL Std Dev
+         Missing adin7yrs            Method             Mean     Lower     Upper   Std Dev     Lower     Upper
+         --------------------------  -------------  --------  --------  --------  --------  --------  --------
+         non-missing ADin7yrs value                  19.3692   14.4084   24.3301   17.8191   14.9333   22.0979
+         missing ADin7yrs value                      22.2500    6.9979   37.5021   18.2437   12.0622   37.1308
+         Diff (1-2)                  Pooled          -2.8808  -16.4663   10.7048   17.8709   15.1283   21.8374
+         Diff (1-2)                  Satterthwaite   -2.8808  -18.4599   12.6983                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            58     -0.42    0.6728
+                                 Satterthwaite  Unequal      9.1784     -0.42    0.6862
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F         7        51      1.05    0.8202
+
+
+                           Q3. 2-Sample T-test of mean mmse by exclusion/non-exclusion group                           4
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                  The TTEST Procedure
+                                 Variable:  Mini-Mental State Examination Score (0-30)
+
+         Missing adin7yrs            Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+         --------------------------  -------------  --------  --------  --------  --------  --------  --------
+         non-missing ADin7yrs value                       52   23.3654    4.0343    0.5595   15.0000   30.0000
+         missing ADin7yrs value                            8   24.7500    3.6154    1.2783   19.0000   30.0000
+         Diff (1-2)                  Pooled                    -1.3846    3.9861    1.5138                    
+         Diff (1-2)                  Satterthwaite             -1.3846              1.3953                    
+
+                                                                 95% CL Mean                  95% CL Std Dev
+         Missing adin7yrs            Method             Mean     Lower     Upper   Std Dev     Lower     Upper
+         --------------------------  -------------  --------  --------  --------  --------  --------  --------
+         non-missing ADin7yrs value                  23.3654   22.2422   24.4885    4.0343    3.3809    5.0031
+         missing ADin7yrs value                      24.7500   21.7274   27.7726    3.6154    2.3904    7.3584
+         Diff (1-2)                  Pooled          -1.3846   -4.4149    1.6456    3.9861    3.3744    4.8708
+         Diff (1-2)                  Satterthwaite   -1.3846   -4.4983    1.7291                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            58     -0.91    0.3642
+                                 Satterthwaite  Unequal      9.8889     -0.99    0.3447
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        51         7      1.25    0.8230
+
+
+                           Q3. 2-Sample T-test of mean lhcy by exclusion/non-exclusion group                           5
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                  The TTEST Procedure
+                                             Variable:  Natural log of HCY
+
+         Missing adin7yrs            Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+         --------------------------  -------------  --------  --------  --------  --------  --------  --------
+         non-missing ADin7yrs value                       52    2.6026    0.3871    0.0537    1.8083    3.1612
+         missing ADin7yrs value                            8    2.5059    0.3992    0.1412    2.0015    3.1001
+         Diff (1-2)                  Pooled                     0.0967    0.3886    0.1476                    
+         Diff (1-2)                  Satterthwaite              0.0967              0.1510                    
+
+                                                                 95% CL Mean                  95% CL Std Dev
+         Missing adin7yrs            Method             Mean     Lower     Upper   Std Dev     Lower     Upper
+         --------------------------  -------------  --------  --------  --------  --------  --------  --------
+         non-missing ADin7yrs value                   2.6026    2.4949    2.7104    0.3871    0.3244    0.4800
+         missing ADin7yrs value                       2.5059    2.1722    2.8397    0.3992    0.2640    0.8126
+         Diff (1-2)                  Pooled           0.0967   -0.1987    0.3921    0.3886    0.3289    0.4748
+         Diff (1-2)                  Satterthwaite    0.0967   -0.2441    0.4375                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            58      0.66    0.5149
+                                 Satterthwaite  Unequal      9.1446      0.64    0.5377
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F         7        51      1.06    0.7999
+
+
+                              Q3. Chi-Square test of male by exclusion/non-exclusion group                             6
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                   The FREQ Procedure
+
+                                                Table of exclude by male
+
+                                  exclude(Missing adin7yrs)     male(Sex)
+
+                                  Frequency                 |
+                                  Expected                  |
+                                  Row Pct                   |Female  |Male    |  Total
+                                  --------------------------+--------+--------+
+                                  non-missing ADin7yrs value|     27 |     25 |     52
+                                                            | 25.133 | 26.867 |
+                                                            |  51.92 |  48.08 |
+                                  --------------------------+--------+--------+
+                                  missing ADin7yrs value    |      2 |      6 |      8
+                                                            | 3.8667 | 4.1333 |
+                                                            |  25.00 |  75.00 |
+                                  --------------------------+--------+--------+
+                                  Total                           29       31       60
+
+                                        Statistics for Table of exclude by male
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      2.0125    0.1560
+                                 Likelihood Ratio Chi-Square    1      2.1033    0.1470
+                                 Continuity Adj. Chi-Square     1      1.0788    0.2990
+                                 Mantel-Haenszel Chi-Square     1      1.9790    0.1595
+                                 Phi Coefficient                       0.1831
+                                 Contingency Coefficient               0.1801
+                                 Cramer's V                            0.1831
+
+            WARNING: 50% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                 Fisher's Exact Test
+                                 ----------------------------------
+                                 Cell (1,1) Frequency (F)                           27
+                                 Left-sided Pr <= F                             0.9671
+                                 Right-sided Pr >= F                            0.1497
+
+                                 Table Probability (P)                          0.1168
+                                 Two-sided Pr <= P                              0.2566
+
+                                        Statistics for Table of exclude by male
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.5283    0.3108
+                                 Kendall's Tau-b                       0.1831    0.1171
+                                 Stuart's Tau-c                        0.1244    0.0851
+                                 Somers' D C|R                         0.2692    0.1680
+                                 Somers' D R|C                         0.1246    0.0851
+                                 Pearson Correlation                   0.1831    0.1171
+                                 Spearman Correlation                  0.1831    0.1171
+                                 Lambda Asymmetric C|R                 0.0690    0.2399
+                                 Lambda Asymmetric R|C                 0.0000    0.0000
+                                 Lambda Symmetric                      0.0541    0.1896
+                                 Uncertainty Coefficient C|R           0.0253    0.0336
+                                 Uncertainty Coefficient R|C           0.0446    0.0581
+                                 Uncertainty Coefficient Symmetric     0.0323    0.0425
+
+
+                                             Odds Ratio and Relative Risks
+
+                          Statistic                           Value     95% Confidence Limits
+                          -------------------------------------------------------------------
+                          Odds Ratio                         3.2400       0.5977      17.5633
+                          Relative Risk (Column 1)           2.0769       0.6080       7.0942
+                          Relative Risk (Column 2)           0.6410       0.3928       1.0461
+
+                                                    Sample Size = 60
+
+
+                             Q3. Chi-Square test of hsdeg by exclusion/non-exclusion group                             7
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                   The FREQ Procedure
+
+                                               Table of exclude by hsdeg
+
+                         exclude(Missing adin7yrs)
+                                                    hsdeg(HS degree or higher vs. no HS degree)
+
+                         Frequency                 |
+                         Expected                  |
+                         Row Pct                   |Less tha|HS degre|  Total
+                                                   |n HS deg|e or hig|
+                                                   |ree     |her     |
+                         --------------------------+--------+--------+
+                         non-missing ADin7yrs value|     23 |     29 |     52
+                                                   | 25.133 | 26.867 |
+                                                   |  44.23 |  55.77 |
+                         --------------------------+--------+--------+
+                         missing ADin7yrs value    |      6 |      2 |      8
+                                                   | 3.8667 | 4.1333 |
+                                                   |  75.00 |  25.00 |
+                         --------------------------+--------+--------+
+                         Total                           29       31       60
+
+                                        Statistics for Table of exclude by hsdeg
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      2.6286    0.1050
+                                 Likelihood Ratio Chi-Square    1      2.7202    0.0991
+                                 Continuity Adj. Chi-Square     1      1.5408    0.2145
+                                 Mantel-Haenszel Chi-Square     1      2.5848    0.1079
+                                 Phi Coefficient                      -0.2093
+                                 Contingency Coefficient               0.2049
+                                 Cramer's V                           -0.2093
+
+            WARNING: 50% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                 Fisher's Exact Test
+                                 ----------------------------------
+                                 Cell (1,1) Frequency (F)                           23
+                                 Left-sided Pr <= F                             0.1069
+                                 Right-sided Pr >= F                            0.9794
+
+                                 Table Probability (P)                          0.0863
+                                 Two-sided Pr <= P                              0.1398
+
+                                        Statistics for Table of exclude by hsdeg
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                -0.5818    0.2854
+                                 Kendall's Tau-b                      -0.2093    0.1179
+                                 Stuart's Tau-c                       -0.1422    0.0871
+                                 Somers' D C|R                        -0.3077    0.1679
+                                 Somers' D R|C                        -0.1424    0.0872
+                                 Pearson Correlation                  -0.2093    0.1179
+                                 Spearman Correlation                 -0.2093    0.1179
+                                 Lambda Asymmetric C|R                 0.1379    0.0906
+                                 Lambda Asymmetric R|C                 0.0000    0.0000
+                                 Lambda Symmetric                      0.1081    0.0684
+                                 Uncertainty Coefficient C|R           0.0327    0.0383
+                                 Uncertainty Coefficient R|C           0.0577    0.0657
+                                 Uncertainty Coefficient Symmetric     0.0418    0.0482
+
+
+                                             Odds Ratio and Relative Risks
+
+                          Statistic                           Value     95% Confidence Limits
+                          -------------------------------------------------------------------
+                          Odds Ratio                         0.2644       0.0487       1.4346
+                          Relative Risk (Column 1)           0.5897       0.3566       0.9754
+                          Relative Risk (Column 2)           2.2308       0.6557       7.5893
+
+                                                    Sample Size = 60
+
+
+                            Q3. Chi-Square test of hcyge14 by exclusion/non-exclusion group                            8
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                   The FREQ Procedure
+
+                                              Table of exclude by hcyge14
+
+                               exclude(Missing adin7yrs)
+                                                          hcyge14(HCY >= 14 vs. HCY < 14)
+
+                               Frequency                 |
+                               Expected                  |
+                               Row Pct                   |HCY<14  |HCY>=14 |  Total
+                               --------------------------+--------+--------+
+                               non-missing ADin7yrs value|     24 |     28 |     52
+                                                         | 25.133 | 26.867 |
+                                                         |  46.15 |  53.85 |
+                               --------------------------+--------+--------+
+                               missing ADin7yrs value    |      5 |      3 |      8
+                                                         | 3.8667 | 4.1333 |
+                                                         |  62.50 |  37.50 |
+                               --------------------------+--------+--------+
+                               Total                           29       31       60
+
+                                       Statistics for Table of exclude by hcyge14
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.7418    0.3891
+                                 Likelihood Ratio Chi-Square    1      0.7467    0.3875
+                                 Continuity Adj. Chi-Square     1      0.2317    0.6303
+                                 Mantel-Haenszel Chi-Square     1      0.7295    0.3930
+                                 Phi Coefficient                      -0.1112
+                                 Contingency Coefficient               0.1105
+                                 Cramer's V                           -0.1112
+
+            WARNING: 50% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                 Fisher's Exact Test
+                                 ----------------------------------
+                                 Cell (1,1) Frequency (F)                           24
+                                 Left-sided Pr <= F                             0.3155
+                                 Right-sided Pr >= F                            0.8931
+
+                                 Table Probability (P)                          0.2086
+                                 Two-sided Pr <= P                              0.4653
+
+                                       Statistics for Table of exclude by hcyge14
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                -0.3208    0.3505
+                                 Kendall's Tau-b                      -0.1112    0.1265
+                                 Stuart's Tau-c                       -0.0756    0.0879
+                                 Somers' D C|R                        -0.1635    0.1846
+                                 Somers' D R|C                        -0.0756    0.0880
+                                 Pearson Correlation                  -0.1112    0.1265
+                                 Spearman Correlation                 -0.1112    0.1265
+                                 Lambda Asymmetric C|R                 0.0690    0.0941
+                                 Lambda Asymmetric R|C                 0.0000    0.0000
+                                 Lambda Symmetric                      0.0541    0.0734
+                                 Uncertainty Coefficient C|R           0.0090    0.0206
+                                 Uncertainty Coefficient R|C           0.0158    0.0361
+                                 Uncertainty Coefficient Symmetric     0.0115    0.0262
+
+
+                                             Odds Ratio and Relative Risks
+
+                          Statistic                           Value     95% Confidence Limits
+                          -------------------------------------------------------------------
+                          Odds Ratio                         0.5143       0.1112       2.3790
+                          Relative Risk (Column 1)           0.7385       0.4005       1.3615
+                          Relative Risk (Column 2)           1.4359       0.5669       3.6368
+
+                                                    Sample Size = 60
+

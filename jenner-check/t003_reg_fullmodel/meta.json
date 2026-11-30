@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_reg_fullmodel",
+  "source_file": "SAS Code.sas",
+  "source_blob_sha": "e4bea998d434f3ea6b9805b63ece45988e27ed80",
+  "source_commit": "dd257eb1ba1f02ce84e867c7bd593c5b5c726f03",
+  "notes": "Data prep, the lhcy-MMSE PROC REG, fullmodel dummy-variable dataset, PROC RANK quintile boxplots, and the full/final PROC REG models with TEST statements. Library path redirected; made-up 60-row sample."
+}

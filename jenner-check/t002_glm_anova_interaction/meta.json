@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_glm_anova_interaction",
+  "source_file": "SAS Code.sas",
+  "source_blob_sha": "e4bea998d434f3ea6b9805b63ece45988e27ed80",
+  "source_commit": "dd257eb1ba1f02ce84e867c7bd593c5b5c726f03",
+  "notes": "Data prep, then the age-group 1-factor PROC GLM ANOVA with Tukey and the MMSE ~ lhcy*male PROC GLM models. Library path redirected; made-up 60-row sample."
+}

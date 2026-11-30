@@ -1,0 +1,470 @@
+                                                   The Jenner System               08:08 Monday, November 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        PROJECT.FULLDATASET    Observations          60
+                          Member Type          DATA                   Variables             19
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 08:08:13    Deleted Observations  0
+                          Last Modified        11/30/2026 08:08:13    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                       Filename           ././fulldataset.parquet
+                                       Inode Number       908753
+                                       Access Permission  rw-r--r--
+                                       File Size (bytes)  14855
+
+
+                                      Alphabetic List of Variables and Attributes
+
+        #    Variable    Type    Len    Format        Label
+
+       13    adin7yrs    Num       8    ADIN7YRSF.    AD in 7 years f/u
+        2    age         Num       8                  Age (years)
+       16    agegrp      Num       8    AGEGRPF.      Age group
+        1    demogid     Num       8                  Subject ID in Demographics
+        4    educg       Num       8    EDUCGF.       Education level
+       18    exclude     Num       8    EXCLUDEF.     Missing adin7yrs
+        8    folate      Num       8                  Plasma folate (nmol/L)
+        7    hcy         Num       8                  Plasma homocysteine level (μmol/L)
+       15    hcyge14     Num       8    HCYGE14F.     HCY >= 14 vs. HCY < 14
+       17    hsdeg       Num       8    HSDEGF.       HS degree or higher vs. no HS degree
+        6    labsid      Num       8                  Subject ID in Labs
+       14    lhcy        Num       8                  Natural log of HCY
+        3    male        Num       8    MALEF.        Sex
+       12    mmse        Num       8                  Mini-Mental State Examination Score (0-30)
+       19    mmsef       Num       8    MMSEFF.       Presence of cognitive deficits based on education and mmse
+       11    neuroid     Num       8                  Subject ID in Neuro
+        5    pkyrs       Num       8                  Pack years of cigarette smoking
+       10    vitb6       Num       8                  Plasma B6 (nmol/L)
+        9    vitb12      Num       8                  Plasma vitamin B12 (pmol/L)
+
+
+                       Q10. Simple linear regression analysis predicting MMSE score with log hcy                       2
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                          Dependent Variable: mmse Mini-Mental State Examination Score (0-30)                           
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        52
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   1    2.43342   2.43342      0.15    0.7030
+                           Error                  50  827.62427  16.55249                    
+                           Corrected Total        51  830.05769                              
+
+                               Root MSE             4.06847    R-Square            0.0029
+                               Dependent Mean      23.36538    Adj R-Sq           -0.0170
+                               Coeff Var           17.41240
+
+                                                  Parameter Estimates                                 
+
+                 Variable   Label                     DF  Estimate  Standard Error   t Value  Pr > |t|
+                 ---------  ------------------  --------  --------  --------------  --------  --------
+                 Intercept  Intercept                  1  21.89664         3.87194      5.66    <.0001
+                 lhcy       Natural log of HCY         1   0.56433         1.47183      0.38    0.7030
+
+
+                                           Q.11 Contents of fullmodel dataset      08:08 Monday, November 30, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.FULLMODEL         Observations          52
+                          Member Type          DATA                   Variables             24
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 08:08:13    Deleted Observations  0
+                          Last Modified        11/30/2026 08:08:13    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_58eaae2879ef468882dff6dd3c374b9e/work/42b8ccd0-cfe5-4c60-baee-4521cfd18490/fullmodel.parquet
+Inode Number       908759
+Access Permission  rw-r--r--
+File Size (bytes)  18008
+
+
+                                      Alphabetic List of Variables and Attributes
+
+        #    Variable    Type    Len    Format        Label
+
+       13    adin7yrs    Num       8    ADIN7YRSF.    AD in 7 years f/u
+        2    age         Num       8                  Age (years)
+       22    age2        Num       8                  Dummy var 75-79
+       23    age3        Num       8                  Dummy var 80-84
+       24    age4        Num       8                  Dummy var 85-89
+       16    agegrp      Num       8    AGEGRPF.      Age group
+        1    demogid     Num       8                  Subject ID in Demographics
+        4    educg       Num       8    EDUCGF.       Education level
+        8    folate      Num       8                  Plasma folate (nmol/L)
+       20    grt8noHS    Num       8                  Dummy var >=8 years, no HS degree
+        7    hcy         Num       8                  Plasma homocysteine level (μmol/L)
+       15    hcyge14     Num       8    HCYGE14F.     HCY >= 14 vs. HCY < 14
+       17    hsdeg       Num       8    HSDEGF.       HS degree or higher vs. no HS degree
+       21    HSnocol     Num       8                  Dummy var HS degree, but no college
+        6    labsid      Num       8                  Subject ID in Labs
+       19    less8       Num       8                  Dummy var <8 years of education
+       14    lhcy        Num       8                  Natural log of HCY
+        3    male        Num       8    MALEF.        Sex
+       12    mmse        Num       8                  Mini-Mental State Examination Score (0-30)
+       18    mmsef       Num       8    MMSEFF.       Presence of cognitive deficits based on education and mmse
+       11    neuroid     Num       8                  Subject ID in Neuro
+        5    pkyrs       Num       8                  Pack years of cigarette smoking
+       10    vitb6       Num       8                  Plasma B6 (nmol/L)
+        9    vitb12      Num       8                  Plasma vitamin B12 (pmol/L)
+
+
+                               Q11. Multiple linear regression model with all predictors                               4
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                          Dependent Variable: mmse Mini-Mental State Examination Score (0-30)                           
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        52
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   9  529.68986  58.85443      8.23    <.0001
+                           Error                  42  300.36783   7.15162                    
+                           Corrected Total        51  830.05769                              
+
+                               Root MSE             2.67425    R-Square            0.6381
+                               Dependent Mean      23.36538    Adj R-Sq            0.5606
+                               Coeff Var           11.44535
+
+                                                                Parameter Estimates                                                                 
+
+                                                                                                                               95% Confidence Limits
+Variable   Label                                      DF  Estimate  Standard Error   t Value  Pr > |t|  Standardized Estimate       Lower      Upper
+---------  -----------------------------------  --------  --------  --------------  --------  --------  ---------------------  ----------  ---------
+Intercept  Intercept                                   1  27.07545         3.10244      8.73    <.0001                      0    20.81447   33.33643
+lhcy       Natural log of HCY                          1   0.48895         1.07809      0.45    0.6525                0.04691    -1.68672    2.66462
+male       Sex                                         1   0.35626         0.81383      0.44    0.6638                0.04455    -1.28612    1.99863
+less8      Dummy var <8 years of education             1  -5.25223         1.16034     -4.53    <.0001               -0.49733    -7.59390   -2.91056
+grt8noHS   Dummy var >=8 years, no HS degree           1  -3.79893         1.08509     -3.50    0.0011               -0.42176    -5.98874   -1.60912
+HSnocol    Dummy var HS degree, but no college         1  -1.08122         1.06876     -1.01    0.3175               -0.11402    -3.23807    1.07562
+age2       Dummy var 75-79                             1  -3.56923         1.50234     -2.38    0.0222               -0.23805    -6.60108   -0.53738
+age3       Dummy var 80-84                             1  -3.71108         0.94847     -3.91    0.0003               -0.43572    -5.62516   -1.79699
+age4       Dummy var 85-89                             1  -6.68441         1.01609     -6.58    <.0001               -0.70490    -8.73497   -4.63386
+pkyrs      Pack years of cigarette smoking             1   0.00298         0.02333      0.13    0.8988                0.01318    -0.04411    0.05007
+
+                                   Test 1: F Value = 8.7320, Num DF = 3, Den DF = 42      
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         3     62.44782      8.73    0.0001
+
+                                   Test 2: F Value = 14.9789, Num DF = 3, Den DF = 42     
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         3    107.12312     14.98    <.0001
+
+
+                                           Q11. Mean MMSE by education group       08:08 Monday, November 30, 2026     5
+
+------------------------------------------ Education level=Education <8 years ------------------------------------------
+
+                                                  The MEANS Procedure
+
+                          Analysis Variable : mmse Mini-Mental State Examination Score (0-30)
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           9      20.5555556       2.8771128      16.0000000      25.0000000
+                           -----------------------------------------------------------------
+
+
+---------------------------------- Education level=Education >=8 years, no HS degree -----------------------------------
+
+                          Analysis Variable : mmse Mini-Mental State Examination Score (0-30)
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           14      21.8571429       4.0545728      15.0000000      28.0000000
+                           ------------------------------------------------------------------
+
+
+-------------------------------------- Education level=HS degree, but no college ---------------------------------------
+
+                          Analysis Variable : mmse Mini-Mental State Examination Score (0-30)
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           12      24.9166667       3.9876704      15.0000000      30.0000000
+                           ------------------------------------------------------------------
+
+
+---------------------------------------- Education level=At least some college -----------------------------------------
+
+                          Analysis Variable : mmse Mini-Mental State Examination Score (0-30)
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           17      25.0000000       3.5178118      20.0000000      30.0000000
+                           ------------------------------------------------------------------
+
+
+                                              Q11. Mean MMSE by age group          08:08 Monday, November 30, 2026     6
+
+---------------------------------------------- Age group=65-74 years old -----------------------------------------------
+
+                                                  The MEANS Procedure
+
+                          Analysis Variable : mmse Mini-Mental State Examination Score (0-30)
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           19      26.4736842       2.7561733      20.0000000      30.0000000
+                           ------------------------------------------------------------------
+
+
+---------------------------------------------- Age group=75-79 years old -----------------------------------------------
+
+                          Analysis Variable : mmse Mini-Mental State Examination Score (0-30)
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           4      23.7500000       3.5000000      20.0000000      28.0000000
+                           -----------------------------------------------------------------
+
+
+---------------------------------------------- Age group=80-84 years old -----------------------------------------------
+
+                          Analysis Variable : mmse Mini-Mental State Examination Score (0-30)
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           17      22.0588235       3.6481260      15.0000000      29.0000000
+                           ------------------------------------------------------------------
+
+
+---------------------------------------------- Age group=85-89 years old -----------------------------------------------
+
+                          Analysis Variable : mmse Mini-Mental State Examination Score (0-30)
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           12      20.1666667       3.1285586      15.0000000      26.0000000
+                           ------------------------------------------------------------------
+
+
+                                                 Q11. Mean MMSE by sex             08:08 Monday, November 30, 2026     7
+
+------------------------------------------------------ Sex=Female ------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                          Analysis Variable : mmse Mini-Mental State Examination Score (0-30)
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           27      23.3333333       4.7149517      15.0000000      30.0000000
+                           ------------------------------------------------------------------
+
+
+------------------------------------------------------- Sex=Male -------------------------------------------------------
+
+                          Analysis Variable : mmse Mini-Mental State Examination Score (0-30)
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           25      23.4000000       3.2403703      17.0000000      30.0000000
+                           ------------------------------------------------------------------
+
+
+                      Q11. Final multiple linear regression model with only significant predictors                     8
+                                                                                   08:08 Monday, November 30, 2026
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                          Dependent Variable: mmse Mini-Mental State Examination Score (0-30)                           
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        52
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   6  527.34960  87.89160     13.07    <.0001
+                           Error                  45  302.70809   6.72685                    
+                           Corrected Total        51  830.05769                              
+
+                               Root MSE             2.59362    R-Square            0.6353
+                               Dependent Mean      23.36538    Adj R-Sq            0.5867
+                               Coeff Var           11.10025
+
+                                                                          Parameter Estimates                                                                           
+
+                                                                                                                                                   95% Confidence Limits
+Variable   Label                                      DF  Estimate  Standard Error   t Value  Pr > |t|  Standardized Estimate  Variance Inflation       Lower      Upper
+---------  -----------------------------------  --------  --------  --------------  --------  --------  ---------------------  ------------------  ----------  ---------
+Intercept  Intercept                                   1  28.54762         0.82767     34.49    <.0001                      0                   0    26.88060   30.21465
+less8      Dummy var <8 years of education             1  -5.12425         1.10371     -4.64    <.0001               -0.48521             1.34773    -7.34723   -2.90128
+grt8noHS   Dummy var >=8 years, no HS degree           1  -3.61477         0.94176     -3.84    0.0004               -0.40131             1.34891    -5.51158   -1.71796
+HSnocol    Dummy var HS degree, but no college         1  -0.99304         0.99072     -1.00    0.3215               -0.10472             1.34687    -2.98845    1.00236
+age2       Dummy var 75-79                             1  -3.64567         1.44264     -2.53    0.0151               -0.24315             1.14235    -6.55129   -0.74005
+age3       Dummy var 80-84                             1  -3.80167         0.88825     -4.28    <.0001               -0.44635             1.34206    -5.59070   -2.01264
+age4       Dummy var 85-89                             1  -6.80198         0.96499     -7.05    <.0001               -0.71730             1.27782    -8.74556   -4.85840
+
+                                                   Output Statistics                                     
+
+                                                              Std                                        
+                                                            Error                 Std                    
+                                   Dependent  Predicted      Mean               Error   Student          
+                    Obs   demogid   Variable      Value   Predict  Residual  Residual  Residual  Cook's D
+               --------  --------  ---------  ---------  --------  --------  --------  --------  --------
+                      1        36         21    23.4234    1.0229   -2.4234     2.383    -1.017     0.027
+                      2        17         27    24.9329    0.8474    2.0671     2.451     0.843     0.012
+                      3         6         30    27.5546    0.8427    2.4454     2.453     0.997     0.017
+                      4        20         28    27.5546    0.8427    0.4454     2.453     0.182     0.001
+                      5        33         26    27.5546    0.8427   -1.5546     2.453    -0.634     0.007
+                      6        54         29    27.5546    0.8427    1.4454     2.453     0.589     0.006
+                      7        42         30    28.5476    0.8277    1.4524     2.458     0.591     0.006
+                      8        46         26    28.5476    0.8277   -2.5476     2.458    -1.036     0.017
+                      9        59         27    28.5476    0.8277   -1.5476     2.458    -0.630     0.006
+                     10         3         20    21.2872    1.4461   -1.2872     2.153    -0.598     0.023
+                     11        39         28    24.9020    1.3597    3.0980     2.209     1.403     0.107
+                     12         1         20    19.6217    0.9379    0.3783     2.418     0.156     0.001
+                     13        24         24    19.6217    0.9379    4.3783     2.418     1.811     0.070
+                     14        34         18    21.1312    0.8614   -3.1312     2.446    -1.280     0.029
+                     15        52         15    21.1312    0.8614   -6.1312     2.446    -2.506     0.111
+                     16         9         21    24.7460    0.8483   -3.7460     2.451    -1.528     0.040
+                     17        25         28    24.7460    0.8483    3.2540     2.451     1.328     0.030
+                     18        48         24    24.7460    0.8483   -0.7460     2.451    -0.304     0.002
+                     19        60         29    24.7460    0.8483    4.2540     2.451     1.736     0.052
+                     20        15         16    16.6214    1.1731   -0.6214     2.313    -0.269     0.003
+                     21        30         18    18.1309    0.9708   -0.1309     2.405    -0.054     0.000
+                     22         4         26    20.7526    0.9970    5.2474     2.394     2.192     0.119
+                     23        19         15    20.7526    0.9970   -5.7526     2.394    -2.403     0.143
+                     24        43         23    20.7526    0.9970    2.2474     2.394     0.939     0.022
+                     25         2         20    21.7456    0.8776   -1.7456     2.441    -0.715     0.009
+                     26        29         20    21.7456    0.8776   -1.7456     2.441    -0.715     0.009
+                     27        53         21    21.7456    0.8776   -0.7456     2.441    -0.306     0.002
+                     28        16         25    23.4234    1.0229    1.5766     2.383     0.662     0.012
+                     29        37         20    23.4234    1.0229   -3.4234     2.383    -1.436     0.054
+                     30        12         27    24.9329    0.8474    2.0671     2.451     0.843     0.012
+                     31        38         25    24.9329    0.8474    0.0671     2.451     0.027     0.000
+                     32        40         25    24.9329    0.8474    0.0671     2.451     0.027     0.000
+                     33        47         28    24.9329    0.8474    3.0671     2.451     1.251     0.027
+                     34        14         27    27.5546    0.8427   -0.5546     2.453    -0.226     0.001
+                     35        18         24    27.5546    0.8427   -3.5546     2.453    -1.449     0.035
+                     36        11         28    28.5476    0.8277   -0.5476     2.458    -0.223     0.001
+                     37        21         30    28.5476    0.8277    1.4524     2.458     0.591     0.006
+                     38        41         22    23.9089    1.4624   -1.9089     2.142    -0.891     0.053
+                     39         7         25    24.9020    1.3597    0.0980     2.209     0.044     0.000
+                     40        22         21    19.6217    0.9379    1.3783     2.418     0.570     0.007
+                     41        50         21    19.6217    0.9379    1.3783     2.418     0.570     0.007
+                     42        58         17    19.6217    0.9379   -2.6217     2.418    -1.084     0.025
+                     43        13         22    21.1312    0.8614    0.8688     2.446     0.355     0.002
+                     44        28         20    21.1312    0.8614   -1.1312     2.446    -0.462     0.004
+                     45        45         23    21.1312    0.8614    1.8688     2.446     0.764     0.010
+                     46        32         26    23.7529    1.0005    2.2471     2.393     0.939     0.022
+                     47        35         23    23.7529    1.0005   -0.7529     2.393    -0.315     0.002
+                     48        55         23    24.7460    0.8483   -1.7460     2.451    -0.712     0.009
+                     49        26         20    18.1309    0.9708    1.8691     2.405     0.777     0.014
+                     50        44         18    18.1309    0.9708   -0.1309     2.405    -0.054     0.000
+                     51         5         22    21.7456    0.8776    0.2544     2.441     0.104     0.000
+                     52        31         23    21.7456    0.8776    1.2544     2.441     0.514     0.005
+
+                                   Test 1: F Value = 9.4837, Num DF = 3, Den DF = 45      
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         3     63.79553      9.48    <.0001
+
+                                   Test 2: F Value = 17.3506, Num DF = 3, Den DF = 45     
+
+                              Source                   DF  Mean Square   F Value    Pr > F
+                              -----------------  --------  -----------  --------  --------
+                              Linear Hypothesis         3    116.71503     17.35    <.0001
+
+                                                             Output Statistics                                                             
+
+                                                                                                     DFBETAS
+                                        Hat Diag       Cov                                                                                 
+     Obs   demogid  Residual  RStudent         H     Ratio    DFFITS  Intercept     less8  grt8noHS   HSnocol      age2      age3      age4
+--------  --------  --------  --------  --------  --------  --------  ---------  --------  --------  --------  --------  --------  --------
+       1        36   -2.4234   -1.0172    0.1555    1.1778   -0.4365    -0.1323   -0.3053    0.0021    0.0354    0.0695    0.2295    0.1330
+       2        17    2.0671    0.8405    0.1068    1.1720    0.2906     0.1069   -0.0020    0.1675   -0.0265   -0.0841   -0.1477   -0.1256
+       3         6    2.4454    0.9969    0.1056    1.1191    0.3425     0.1016   -0.0120   -0.0109    0.2065   -0.0920   -0.1140   -0.1363
+       4        20    0.4454    0.1796    0.1056    1.3018    0.0617     0.0183   -0.0022   -0.0020    0.0372   -0.0166   -0.0205   -0.0246
+       5        33   -1.5546   -0.6295    0.1056    1.2289   -0.2163    -0.0641    0.0076    0.0069   -0.1304    0.0581    0.0720    0.0861
+       6        54    1.4454    0.5850    0.1056    1.2394    0.2010     0.0596   -0.0070   -0.0064    0.1212   -0.0540   -0.0669   -0.0800
+       7        42    1.4524    0.5866    0.1018    1.2339    0.1975     0.1975   -0.0926   -0.1082   -0.1152   -0.0759   -0.1013   -0.1046
+       8        46   -2.5476   -1.0373    0.1018    1.1003   -0.3493    -0.3493    0.1638    0.1913    0.2037    0.1342    0.1792    0.1850
+       9        59   -1.5476   -0.6254    0.1018    1.2248   -0.2106    -0.2106    0.0988    0.1153    0.1228    0.0809    0.1080    0.1115
+      10         3   -1.2872   -0.5935    0.3109    1.6062   -0.3987     0.0668   -0.0544   -0.1653   -0.0155   -0.3300    0.0112   -0.0078
+      11        39    3.0980    1.4184    0.2748    1.1802    0.8732     0.1756   -0.1190   -0.2197   -0.2241    0.7222   -0.0222   -0.0281
+      12         1    0.3783    0.1547    0.1308    1.3413    0.0600    -0.0093    0.0400   -0.0007    0.0030    0.0050    0.0224    0.0036
+      13        24    4.3783    1.8594    0.1308    0.7929    0.7212    -0.1121    0.4801   -0.0083    0.0356    0.0595    0.2694    0.0432
+      14        34   -3.1312   -1.2893    0.1103    1.0147   -0.4540     0.0758    0.0510   -0.2544   -0.0274    0.0027   -0.2411   -0.0008
+      15        52   -6.1312   -2.6717    0.1103    0.4593   -0.9407     0.1571    0.1057   -0.5272   -0.0569    0.0057   -0.4997   -0.0016
+      16         9   -3.7460   -1.5521    0.1070    0.9024   -0.5372    -0.2355    0.3035    0.2907    0.2238    0.0493   -0.2936    0.0447
+      17        25    3.2540    1.3393    0.1070    0.9908    0.4636     0.2032   -0.2619   -0.2508   -0.1931   -0.0425    0.2533   -0.0386
+      18        48   -0.7460   -0.3013    0.1070    1.2918   -0.1043    -0.0457    0.0589    0.0564    0.0434    0.0096   -0.0570    0.0087
+      19        60    4.2540    1.7768    0.1070    0.8069    0.6150     0.2696   -0.3475   -0.3327   -0.2562   -0.0564    0.3361   -0.0512
+      20        15   -0.6214   -0.2658    0.2046    1.4549   -0.1348     0.0231   -0.0950   -0.0079   -0.0020   -0.0116    0.0159   -0.0751
+      21        30   -0.1309   -0.0538    0.1401    1.3604   -0.0217     0.0045   -0.0024   -0.0126   -0.0005   -0.0004    0.0007   -0.0134
+      22         4    5.2474    2.2929    0.1478    0.6232    0.9548    -0.2502    0.0780    0.0451    0.5826    0.0361    0.1141    0.6029
+      23        19   -5.7526   -2.5445    0.1478    0.5253   -1.0596     0.2776   -0.0866   -0.0500   -0.6465   -0.0401   -0.1266   -0.6691
+      24        43    2.2474    0.9374    0.1478    1.1958    0.3903    -0.1023    0.0319    0.0184    0.2382    0.0148    0.0466    0.2465
+      25         2   -1.7456   -0.7113    0.1145    1.2200   -0.2558    -0.0922    0.0808    0.1106    0.1114    0.0157    0.0073   -0.1535
+      26        29   -1.7456   -0.7113    0.1145    1.2200   -0.2558    -0.0922    0.0808    0.1106    0.1114    0.0157    0.0073   -0.1535
+      27        53   -0.7456   -0.3024    0.1145    1.3026   -0.1087    -0.0392    0.0344    0.0470    0.0474    0.0067    0.0031   -0.0652
+      28        16    1.5766    0.6573    0.1555    1.2943    0.2821     0.0855    0.1973   -0.0014   -0.0229   -0.0449   -0.1483   -0.0859
+      29        37   -3.4234   -1.4540    0.1555    0.9979   -0.6240    -0.1891   -0.4365    0.0031    0.0506    0.0993    0.3281    0.1901
+      30        12    2.0671    0.8405    0.1068    1.1720    0.2906     0.1069   -0.0020    0.1675   -0.0265   -0.0841   -0.1477   -0.1256
+      31        38    0.0671    0.0271    0.1068    1.3101    0.0094     0.0034   -0.0001    0.0054   -0.0009   -0.0027   -0.0048   -0.0040
+      32        40    0.0671    0.0271    0.1068    1.3101    0.0094     0.0034   -0.0001    0.0054   -0.0009   -0.0027   -0.0048   -0.0040
+      33        47    3.0671    1.2594    0.1068    1.0226    0.4354     0.1602   -0.0029    0.2510   -0.0397   -0.1261   -0.2213   -0.1882
+      34        14   -0.5546   -0.2237    0.1056    1.2981   -0.0769    -0.0228    0.0027    0.0024   -0.0463    0.0206    0.0256    0.0306
+      35        18   -3.5546   -1.4676    0.1056    0.9365   -0.5042    -0.1495    0.0176    0.0160   -0.3040    0.1354    0.1678    0.2007
+      36        11   -0.5476   -0.2204    0.1018    1.2930   -0.0742    -0.0742    0.0348    0.0407    0.0433    0.0285    0.0381    0.0393
+      37        21    1.4524    0.5866    0.1018    1.2339    0.1975     0.1975   -0.0926   -0.1082   -0.1152   -0.0759   -0.1013   -0.1046
+      38        41   -1.9089   -0.8891    0.3179    1.5148   -0.6070     0.1263   -0.0720   -0.0351   -0.2663   -0.5049   -0.0455   -0.0246
+      39         7    0.0980    0.0439    0.2748    1.6134    0.0270     0.0054   -0.0037   -0.0068   -0.0069    0.0224   -0.0007   -0.0009
+      40        22    1.3783    0.5657    0.1308    1.2799    0.2194    -0.0341    0.1461   -0.0025    0.0108    0.0181    0.0820    0.0132
+      41        50    1.3783    0.5657    0.1308    1.2799    0.2194    -0.0341    0.1461   -0.0025    0.0108    0.0181    0.0820    0.0132
+      42        58   -2.6217   -1.0864    0.1308    1.1187   -0.4214     0.0655   -0.2805    0.0048   -0.0208   -0.0348   -0.1574   -0.0253
+      43        13    0.8688    0.3517    0.1103    1.2899    0.1238    -0.0207   -0.0139    0.0694    0.0075   -0.0007    0.0658    0.0002
+      44        28   -1.1312   -0.4583    0.1103    1.2723   -0.1614     0.0269    0.0181   -0.0904   -0.0098    0.0010   -0.0857   -0.0003
+      45        45    1.8688    0.7603    0.1103    1.2006    0.2677    -0.0447   -0.0301    0.1500    0.0162   -0.0016    0.1422    0.0005
+      46        32    2.2471    0.9378    0.1488    1.1971    0.3921    -0.0807   -0.0473   -0.0127    0.2498    0.0055    0.2382    0.0127
+      47        35   -0.7529   -0.3115    0.1488    1.3539   -0.1302     0.0268    0.0157    0.0042   -0.0830   -0.0018   -0.0791   -0.0042
+      48        55   -1.7460   -0.7084    0.1070    1.2105   -0.2452    -0.1075    0.1385    0.1327    0.1021    0.0225   -0.1340    0.0204
+      49        26    1.8691    0.7737    0.1401    1.2382    0.3123    -0.0641    0.0338    0.1809    0.0074    0.0060   -0.0100    0.1926
+      50        44   -0.1309   -0.0538    0.1401    1.3604   -0.0217     0.0045   -0.0024   -0.0126   -0.0005   -0.0004    0.0007   -0.0134
+      51         5    0.2544    0.1031    0.1145    1.3194    0.0371     0.0134   -0.0117   -0.0160   -0.0161   -0.0023   -0.0011    0.0222
+      52        31    1.2544    0.5097    0.1145    1.2683    0.1833     0.0661   -0.0579   -0.0792   -0.0798   -0.0113   -0.0052    0.1100
+
+                                                  Residual Statistics           
+
+                                        
+                                        Sum of Residuals                       0
+                                        Sum of Squared Residuals       302.70809
+                                        Predicted Residual SS (PRESS)  405.17304
+
